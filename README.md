@@ -26,7 +26,7 @@ appears on the public pages **instantly** (no refresh).
 3. This folder on your computer (unzipped).  Optional: **Node.js 20+** if you want to run it on your PC.
 
 > **Try it first, no setup:** run `npm install` then `npm run dev` and press **“Open demo mode”**. It shows the whole site with your real
-> FGS / Sportano / PCM data stored only in your browser. (Or skip to Part 2.)
+> FGS data stored only in your browser. (Or skip to Part 2.)
 
 ---
 
