@@ -6,6 +6,7 @@ export const PERMISSIONS = [
   { key: 'stock.delete',       group: 'FGS Stock',  label: 'Delete FGS Stock lines',               desc: '' },
   { key: 'incomplete.manage',  group: 'FGS Stock',  label: 'Incomplete & Extra bikes (internal)',  desc: 'See and edit the internal incomplete-bike sheet' },
   { key: 'loading.edit',       group: 'Loading',    label: 'Edit loading plan & allocations',      desc: 'Order lines, plan qty, qty per container' },
+  { key: 'loading.import',     group: 'Loading',    label: 'Import loading plan from Excel',       desc: 'Bulk upload loading sheets - only adds / updates, never deletes' },
   { key: 'loading.delete',     group: 'Loading',    label: 'Delete loading plan lines',            desc: '' },
   { key: 'container.manage',   group: 'Containers', label: 'Create / edit containers',             desc: 'Type, status Planned / Plan Done, expected & actual dates' },
   { key: 'container.finalize', group: 'Containers', label: 'Set FINAL loading date (mark Loaded)', desc: 'Confirms loading; can also revert a loaded container' },

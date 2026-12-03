@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from 'react'
 import { useApp } from '../../lib/store.jsx'
 import { Icon, Modal, Field, Cell, StatusBadge, Empty } from '../../components/ui.jsx'
 import { ContainerModal, useCustomerNames } from '../../components/ContainerModals.jsx'
+import LoadingImportModal from '../../components/LoadingImportModal.jsx'
 import { customerBundle } from '../../lib/exporters.js'
 import { parseCarton, cartonText, planCalc } from '../../lib/calc.js'
 import { cls, fmt, fmtDash, num, sortAfter } from '../../lib/util.js'
@@ -11,7 +12,7 @@ export default function AdminLoading() {
   const allNames = useCustomerNames()
   const names = [...new Set([...model.customers.map((c) => c.name)])]
   const [name, setName] = useState(names[0] || allNames[0] || '')
-  const [addLine, setAddLine] = useState(false), [newCont, setNewCont] = useState(false), [editCont, setEditCont] = useState(null)
+  const [addLine, setAddLine] = useState(false), [newCont, setNewCont] = useState(false), [editCont, setEditCont] = useState(null), [imp, setImp] = useState(false)
   useEffect(() => { if (!name && names[0]) setName(names[0]) }, [names.length]) // eslint-disable-line
   const b = useMemo(() => customerBundle(model, name), [model, name])
   const canDel = can('loading.delete')
@@ -31,6 +32,7 @@ export default function AdminLoading() {
       <div className="page-head">
         <div><h1>Loading Plan</h1><p>Edit order lines and type the quantity of each line in each container - just like your Excel loading sheet, but live.</p></div>
         <div className="row">
+          {can('loading.import') && <button className="btn" onClick={() => setImp(true)}><Icon name="upload" size={16} />Import Excel</button>}
           <button className="btn" onClick={apply90} disabled={!b.orders.length}><Icon name="zap" size={16} />Apply 90% plan</button>
           <button className="btn" onClick={() => setNewCont(true)} disabled={!can('container.manage')}><Icon name="plus" size={16} />Container</button>
           <button className="btn primary" onClick={() => setAddLine(true)}><Icon name="plus" size={16} />Order line</button>
@@ -87,6 +89,7 @@ export default function AdminLoading() {
           </div>
         </div>
       )}
+      <LoadingImportModal open={imp} onClose={() => setImp(false)} customer={name} />
       <AddLine open={addLine} onClose={() => setAddLine(false)} customer={name} />
       <ContainerModal open={newCont} onClose={() => setNewCont(false)} container={null} defaultCustomer={name} />
       <ContainerModal open={!!editCont} onClose={() => setEditCont(null)} container={editCont ? b.containers.find((c) => c.id === editCont.id) || editCont : null} />
